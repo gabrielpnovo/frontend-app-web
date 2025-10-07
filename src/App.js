@@ -10,6 +10,9 @@ import { adicionarProdutoController, listarProdutosService } from "./controllers
 import { listarCategoriasController } from "./controllers/CategoriaController";
 import LoginSuccess from "./view/components/Form/LoginSuccess";
 
+import { ProdutoProvider } from "./context/ProdutoContext";
+import { CategoriaProvider } from "./context/CategoriaContext";
+
 function App() {
 
   // Estado para simular autenticação
@@ -35,33 +38,31 @@ function App() {
     }
   }, [isAuthenticated]);
   return (
-    <Router>
-      {isAuthenticated || localStorage.getItem("jwt") ? (
-        <Layout onLogout={() => {
-          localStorage.removeItem("jwt");
-          setIsAuthenticated(false);
-        }}>
-          <Routes>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard produtos={produtos} />} />
-            <Route
-              path="/produtos"
-              element={<Products onAddProduto={(novo) => adicionarProdutoController(produtos, novo, setProdutos)} categorias={categorias} />}
-            />
-            <Route
-              path="/ordens"
-              element={<OrdensDeProducao produtos={produtos} onCriarOrdem={(ordem) => gerarOrdemProducaoController(ordem)} />}
-            />
-          </Routes>
-        </Layout>
-      ) : (
-        <Routes>
-          <Route path="/login" element={<Login onLoginSuccess={(jwt) => setIsAuthenticated(true)} />} />
-          <Route path="/login/success" element={<LoginSuccess onLogin={(token) => setIsAuthenticated(true)} />} />
-          <Route path="*" element={<Navigate to="/login" />} />
-        </Routes>
-      )}
-    </Router>
+    <ProdutoProvider>
+      <CategoriaProvider>
+        <Router>
+          {isAuthenticated || localStorage.getItem("jwt") ? (
+            <Layout onLogout={() => {
+              localStorage.removeItem("jwt");
+              setIsAuthenticated(false);
+            }}>
+              <Routes>
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/produtos" element={<Products />} />
+                <Route path="/ordens" element={<OrdensDeProducao />} />
+              </Routes>
+            </Layout>
+          ) : (
+            <Routes>
+              <Route path="/login" element={<Login onLoginSuccess={(jwt) => setIsAuthenticated(true)} />} />
+              <Route path="/login/success" element={<LoginSuccess onLogin={(token) => setIsAuthenticated(true)} />} />
+              <Route path="*" element={<Navigate to="/login" />} />
+            </Routes>
+          )}
+        </Router>
+      </CategoriaProvider>
+    </ProdutoProvider>
   );
 }
 

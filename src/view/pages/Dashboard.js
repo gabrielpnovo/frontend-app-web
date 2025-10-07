@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Box, Typography, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Chip, Select, MenuItem } from "@mui/material";
+import { useProdutos } from "../../context/ProdutoContext";
 import GraficoEstoque from "../components/Charts/GraficoEstoque";
 
-export default function Dashboard({ produtos }) {
+export default function Dashboard() {
+  const { produtos } = useProdutos();
 
   const [filtros, setFiltros] = useState({
     produto: "Todos",

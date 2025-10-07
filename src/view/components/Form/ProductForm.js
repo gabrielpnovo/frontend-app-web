@@ -10,8 +10,12 @@ import {
   Select,
   MenuItem,
 } from "@mui/material";
+import { useProdutos } from "../../../context/ProdutoContext";
+import { useCategorias } from "../../../context/CategoriaContext";
 
-export default function ProductForm({ onAddProduto, categorias }) {
+export default function ProductForm({ onAddProduto }) {
+  const { categorias } = useCategorias();
+  const { adicionarProduto } = useProdutos();
 
   const [formData, setFormData] = useState({
     nome: "",
@@ -29,8 +33,7 @@ export default function ProductForm({ onAddProduto, categorias }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (onAddProduto) {
-      onAddProduto({
+      adicionarProduto({
         produto: formData.nome,
         descricao: formData.descricao,
         preco: Number(formData.preco),
@@ -39,7 +42,6 @@ export default function ProductForm({ onAddProduto, categorias }) {
         max: Number(formData.max),
         atual: Number(formData.atual),
       });
-    }
 
     setFormData({
       nome: "",
