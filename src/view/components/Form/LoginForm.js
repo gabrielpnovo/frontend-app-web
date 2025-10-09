@@ -8,6 +8,7 @@ import {
   Link,
 } from "@mui/material";
 import GoogleIcon from "@mui/icons-material/Google";
+import { FaGithub } from "react-icons/fa";
 
 export default function LoginForm({ onLoginSuccess }) {
   const [usuario, setUsuario] = useState("");
@@ -24,6 +25,10 @@ export default function LoginForm({ onLoginSuccess }) {
 
   const handleGoogleLogin = () => {
     window.location.href = "http://localhost:8080/oauth2/authorization/google";
+  };
+
+  const handleGithubLogin = () => {
+    window.location.href = "http://localhost:8080/oauth2/authorization/github";
   };
 
   return (
@@ -62,6 +67,16 @@ export default function LoginForm({ onLoginSuccess }) {
         onClick={handleGoogleLogin}
       >
         Autenticar pelo Google
+      </Button>
+
+      <Button
+        fullWidth
+        variant="outlined"
+        startIcon={<FaGithub />}
+        onClick={handleGithubLogin}
+        sx={{ mt: 2 }}
+      >
+        Autenticar pelo Github
       </Button>
 
       <Typography variant="body2" align="center" sx={{ mt: 3 }}>
