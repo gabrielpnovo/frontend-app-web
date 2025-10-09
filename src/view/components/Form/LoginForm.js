@@ -42,10 +42,7 @@ export default function LoginForm() {
       </Button>
 
       <Typography variant="body2" align="center" sx={{ mt: 3 }}>
-        Não tem conta?{" "}
-        <Link href="#" underline="hover">
-          Criar Conta
-        </Link>
+        Todos os direitos reservados aos <Link underline="hover"> Unidos - Grupo 2 </Link>
       </Typography>
     </Box>
   );
