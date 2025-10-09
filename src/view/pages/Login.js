@@ -3,7 +3,7 @@ import { Avatar, Container, Paper, Typography } from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoginForm from "../components/Form/LoginForm";
 
-export default function Login({ onLoginSuccess }) {
+export default function Login() {
   return (
     <Container maxWidth="xs">
       <Paper
@@ -24,7 +24,7 @@ export default function Login({ onLoginSuccess }) {
         </Typography>
 
         {/* Formulário separado */}
-        <LoginForm onLoginSuccess={onLoginSuccess} />
+        <LoginForm />
         
       </Paper>
     </Container>
