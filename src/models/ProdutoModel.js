@@ -1,7 +1,14 @@
 export function listarProdutosModel() {
   let produtos = [];
-
-  fetch("http://localhost:8080/produtos")
+  const token = localStorage.getItem("jwt");
+  console.log(token)
+  fetch("http://localhost:8080/produtos", {
+    method: "GET",
+    headers: {
+      "Authorization": `Bearer ${token}`, // 🔐 envia o JWT
+      "Content-Type": "application/json"
+    }
+  })
     .then((response) => {
       if (!response.ok) {
         throw new Error("Erro na requisição: " + response.status);

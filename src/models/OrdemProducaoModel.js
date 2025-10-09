@@ -8,11 +8,13 @@ export function gerarOrdemProducaoModel(ordem) {
   };
 
   console.log("Enviando para o backend:", ordemAtualizado);
-
+  const token = localStorage.getItem("jwt");
+  console.log("Token JWT:", token);
   fetch("http://localhost:8080/OrdemProducao", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "Authorization":`Bearer ${token}`
     },
     body: JSON.stringify(ordemAtualizado),
   })
