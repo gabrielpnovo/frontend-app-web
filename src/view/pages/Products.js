@@ -1,9 +1,5 @@
 import React from "react";
 import { useProdutos } from "../../context/ProdutoContext";
-<<<<<<< HEAD
-import { useCategorias } from "../../context/CategoriaContext";import { useProdutos } from "../../context/ProdutoContext";
-=======
->>>>>>> develop
 import { useCategorias } from "../../context/CategoriaContext";
 import ProductForm from "../components/Form/ProductForm";
 

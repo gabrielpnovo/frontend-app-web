@@ -13,11 +13,7 @@ import {
 import { useProdutos } from "../../../context/ProdutoContext";
 import { useCategorias } from "../../../context/CategoriaContext";
 
-<<<<<<< HEAD
-export default function ProductForm({ onAddProduto }) {
-=======
 export default function ProductForm() {
->>>>>>> develop
   const { categorias } = useCategorias();
   const { adicionarProduto } = useProdutos();
 
