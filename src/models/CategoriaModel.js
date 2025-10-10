@@ -1,7 +1,13 @@
 export function listarCategoriasModel() {
   let categorias = []
-  
-  fetch('http://localhost:8080/categorias')
+  const token = localStorage.getItem("jwt");
+  fetch('http://localhost:8080/categorias', {
+    method: "GET",
+    headers: {
+      "Authorization": `Bearer ${token}`, // 🔐 envia o JWT
+      "Content-Type": "application/json"
+    }
+  })
   .then(response => {
     if (!response.ok) {
       throw new Error('Erro na requisição: ' + response.status);

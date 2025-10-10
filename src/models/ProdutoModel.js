@@ -1,34 +1,37 @@
-export function listarProdutosModel() {
-  let produtos = [];
+export async function listarProdutosModel() {
+  const token = localStorage.getItem("jwt");
 
-  fetch("http://localhost:8080/produtos")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Erro na requisição: " + response.status);
+  try {
+    const response = await fetch("http://localhost:8080/produtos", {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
       }
-      return response.json();
-    })
-    .then((data) => {
-      data.forEach((element) => {
-        let produto = {
-          id: element.id,
-          produto: element.nome,
-          descricao: element.descricao,
-          categoria: element.categoriaNome,
-          preco: element.preco,
-          atual: element.estoqueAtual,
-          min: element.estoqueMinimo,
-          max: element.estoqueMaximo,
-        };
-        produtos.push(produto);
-      });
-    })
-    .catch((error) => {
-      console.error("Erro ao acessar a API:", error);
     });
 
-  return produtos;
+    if (!response.ok) {
+      throw new Error("Erro na requisição: " + response.status);
+    }
+
+    const data = await response.json();
+
+    return data.map((element) => ({
+      id: element.id,
+      produto: element.nome,
+      descricao: element.descricao,
+      categoria: element.categoriaNome,
+      preco: element.preco,
+      atual: element.estoqueAtual,
+      min: element.estoqueMinimo,
+      max: element.estoqueMaximo,
+    }));
+  } catch (error) {
+    console.error("Erro ao acessar a API:", error);
+    return [];
+  }
 }
+
 
 export function adicionarProdutoModel(produtos, produto) {
   

@@ -4,6 +4,6 @@ export function adicionarProdutoController(produtos, novoProduto, setProdutos) {
   setProdutos(adicionarProdutoModel(produtos, novoProduto));
 }
 
-export function listarProdutosService() {
-  return listarProdutosModel();
+export async function listarProdutosService() {
+  return await listarProdutosModel();
 }

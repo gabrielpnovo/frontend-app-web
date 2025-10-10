@@ -5,38 +5,45 @@ import Products from "./view/pages/Products";
 import OrdensDeProducao from "./view/pages/OrdensDeProducao";
 import Login from "./view/pages/Login";
 import Layout from "./view/components/Layout/Layout";
-import { gerarOrdemProducaoController } from "./controllers/OrdemProducaoController";
-import { adicionarProdutoController, listarProdutosService } from "./controllers/ProdutoController";
-import { listarCategoriasController } from "./controllers/CategoriaController";
 import LoginSuccess from "./view/components/Form/LoginSuccess";
+import { ProdutoProvider, useProdutos } from "./context/ProdutoContext";
+import { CategoriaProvider, useCategorias } from "./context/CategoriaContext";
+import { Box, CircularProgress } from "@mui/material";
 
-import { ProdutoProvider } from "./context/ProdutoContext";
-import { CategoriaProvider } from "./context/CategoriaContext";
+function AppRoutes() {
+  const { loading: loadingProdutos } = useProdutos();
+  const { loading: loadingCategorias } = useCategorias();
 
-function App() {
+  const isLoading = loadingProdutos || loadingCategorias;
 
-  // Estado para simular autenticação
+  // 🟡 Enquanto qualquer um dos contextos ainda estiver carregando
+  if (isLoading) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh">
+        <CircularProgress size={60} />
+      </Box>
+    );
+  }
+
+  // ✅ Só renderiza as rotas depois que tudo estiver pronto
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/produtos" element={<Products />} />
+      <Route path="/ordens" element={<OrdensDeProducao />} />
+    </Routes>
+  );
+}
+
+export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() => !!localStorage.getItem("jwt"));
-  const [produtos, setProdutos] = useState([]);
-  const [categorias, setCategorias] = useState([]);
 
-  // Recupera o JWT do localStorage no carregamento inicial
   useEffect(() => {
     const token = localStorage.getItem("jwt");
-    if (token) {
-      setIsAuthenticated(true);
-    }
+    if (token) setIsAuthenticated(true);
   }, []);
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      setProdutos(listarProdutosService());
-      setCategorias(listarCategoriasController());
-    } else {
-      setProdutos([]);
-      setCategorias([]);
-    }
-  }, [isAuthenticated]);
   return (
     <ProdutoProvider>
       <CategoriaProvider>
@@ -46,12 +53,7 @@ function App() {
               localStorage.removeItem("jwt");
               setIsAuthenticated(false);
             }}>
-              <Routes>
-                <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/produtos" element={<Products />} />
-                <Route path="/ordens" element={<OrdensDeProducao />} />
-              </Routes>
+              <AppRoutes />
             </Layout>
           ) : (
             <Routes>
@@ -65,5 +67,3 @@ function App() {
     </ProdutoProvider>
   );
 }
-
-export default App;

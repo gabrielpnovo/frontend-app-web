@@ -11,6 +11,10 @@ import {
 } from "@mui/material";
 import { useProdutos } from "../../../context/ProdutoContext";
 import { gerarOrdemProducaoController } from "../../../controllers/OrdemProducaoController";
+<<<<<<< HEAD
+=======
+import { listarProdutosService } from "../../../controllers/ProdutoController";
+>>>>>>> develop
 
 
 export default function OrdensDeProducaoForm() {

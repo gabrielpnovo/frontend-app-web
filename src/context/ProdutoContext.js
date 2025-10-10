@@ -6,10 +6,15 @@ const ProdutoContext = createContext();
 
 export function ProdutoProvider({ children }) {
   const [produtos, setProdutos] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const lista = listarProdutosService();
-    setProdutos(lista);
+    async function carregarProdutos() {
+      const lista = await listarProdutosService();
+      setProdutos(lista);
+      setLoading(false);
+    }
+    carregarProdutos();
   }, []);
 
   const adicionarProduto = (novoProduto) => {
