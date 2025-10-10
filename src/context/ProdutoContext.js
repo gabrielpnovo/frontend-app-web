@@ -1,27 +1,31 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { listarProdutosService } from "../controllers/ProdutoController";
+// src/context/ProdutoContext.js
+import React, { createContext, useState, useEffect, useContext } from "react";
+import { listarProdutosService, adicionarProdutoController } from "../controllers/ProdutoController";
 
-// Criando o contexto
 const ProdutoContext = createContext();
 
-// Provider: quem fornece os dados
 export function ProdutoProvider({ children }) {
   const [produtos, setProdutos] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Carrega os produtos do backend na inicialização
-    const lista = listarProdutosService();
-    setProdutos(lista);
+    async function carregarProdutos() {
+      const lista = await listarProdutosService();
+      setProdutos(lista);
+      setLoading(false);
+    }
+    carregarProdutos();
   }, []);
 
+  const adicionarProduto = (novoProduto) => {
+    adicionarProdutoController(produtos, novoProduto, setProdutos);
+  };
+
   return (
-    <ProdutoContext.Provider value={{ produtos, setProdutos }}>
+    <ProdutoContext.Provider value={{ produtos, setProdutos, adicionarProduto }}>
       {children}
     </ProdutoContext.Provider>
   );
 }
 
-// Hook para usar o contexto facilmente
-export function useProdutos() {
-  return useContext(ProdutoContext);
-}
+export const useProdutos = () => useContext(ProdutoContext);
