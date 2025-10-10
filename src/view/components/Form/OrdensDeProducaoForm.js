@@ -9,9 +9,15 @@ import {
   Paper,
   Container
 } from "@mui/material";
+import { useProdutos } from "../../../context/ProdutoContext";
+import { gerarOrdemProducaoController } from "../../../controllers/OrdemProducaoController";
+import { listarProdutosService } from "../../../controllers/ProdutoController";
 
 
-export default function OrdensDeProducaoForm({ produtos, onCriarOrdem }) {
+export default function OrdensDeProducaoForm() {
+
+    const { produtos, setProdutos } = useProdutos();
+
   const [produtoSelecionado, setProdutoSelecionado] = useState("");
   const [quantidade, setQuantidade] = useState("");
   const [dataEmissao, setDataEmissao] = useState("");
@@ -31,8 +37,12 @@ export default function OrdensDeProducaoForm({ produtos, onCriarOrdem }) {
       dataConclusao,
       observacao
     };
+    
+    gerarOrdemProducaoController(novaOrdem);
 
-    onCriarOrdem(novaOrdem);
+    const produtosAtualizados = listarProdutosService();
+    setProdutos(produtosAtualizados);
+
 
     console.log("Ordem criada:", novaOrdem);
     alert("Ordem de produção criada com sucesso!");

@@ -1,8 +1,23 @@
 import React, { useState } from "react";
-import { Box, Typography, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Chip, Select, MenuItem } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Chip,
+  Select,
+  MenuItem
+} from "@mui/material";
+import { useProdutos } from "../../context/ProdutoContext";
 import GraficoEstoque from "../components/Charts/GraficoEstoque";
 
-export default function Dashboard({ produtos }) {
+export default function Dashboard() {
+  const { produtos } = useProdutos();
 
   const [filtros, setFiltros] = useState({
     produto: "Todos",
@@ -10,11 +25,12 @@ export default function Dashboard({ produtos }) {
     status: "Todos",
   });
 
-  // Obter lista única de produtos e categorias para os filtros
+
+  // Listas únicas para filtros
   const produtosUnicos = [...new Set(produtos.map((p) => p.produto))];
   const categoriasUnicas = [...new Set(produtos.map((p) => p.categoria || "Sem categoria"))];
 
-  // Lógica de filtro
+  // Filtra produtos
   const produtosFiltrados = produtos.filter((p) => {
     const status =
       p.atual < p.min
@@ -37,9 +53,9 @@ export default function Dashboard({ produtos }) {
       </Typography>
 
       {/* Gráfico */}
-      <Paper sx={{ p: 2 }}>
+      <Paper sx={{ p: 2, mb: 3 }}>
         <Typography variant="h6">Estoque de Produtos</Typography>
-        <GraficoEstoque produtos={produtosFiltrados}/>
+        <GraficoEstoque produtos={produtosFiltrados} />
       </Paper>
 
       {/* Tabela */}
@@ -63,58 +79,42 @@ export default function Dashboard({ produtos }) {
 
               {/* Linha de filtros */}
               <TableRow>
-                {/* Filtro Produtos */}
                 <TableCell>
                   <Select
                     variant="standard"
-                    placeholder="Filtrar produto"
                     value={filtros.produto}
-                    onChange={(e) =>
-                      setFiltros({ ...filtros, produto: e.target.value })
-                    }
+                    onChange={(e) => setFiltros({ ...filtros, produto: e.target.value })}
                     fullWidth
                   >
-                  <MenuItem value="Todos">Todos</MenuItem>
+                    <MenuItem value="Todos">Todos</MenuItem>
                     {produtosUnicos.map((nome) => (
-                      <MenuItem key={nome} value={nome}>
-                        {nome}
-                      </MenuItem>
-                  ))}
-                  </Select >
+                      <MenuItem key={nome} value={nome}>{nome}</MenuItem>
+                    ))}
+                  </Select>
                 </TableCell>
                 <TableCell />
-
-                {/* Filtro Categoria */}
                 <TableCell>
                   <Select
                     variant="standard"
                     value={filtros.categoria}
-                    onChange={(e) =>
-                      setFiltros({ ...filtros, categoria: e.target.value })
-                    }
+                    onChange={(e) => setFiltros({ ...filtros, categoria: e.target.value })}
                     fullWidth
                   >
                     <MenuItem value="Todas">Todas</MenuItem>
                     {categoriasUnicas.map((cat) => (
-                      <MenuItem key={cat} value={cat}>
-                        {cat}
-                      </MenuItem>
+                      <MenuItem key={cat} value={cat}>{cat}</MenuItem>
                     ))}
                   </Select>
-                </TableCell >
+                </TableCell>
                 <TableCell />
                 <TableCell />
                 <TableCell />
                 <TableCell />
-
-                {/* Filtro Status */}
                 <TableCell align="center">
                   <Select
                     variant="standard"
                     value={filtros.status}
-                    onChange={(e) =>
-                      setFiltros({ ...filtros, status: e.target.value })
-                    }
+                    onChange={(e) => setFiltros({ ...filtros, status: e.target.value })}
                     fullWidth
                   >
                     <MenuItem value="Todos">Todos</MenuItem>
@@ -127,25 +127,16 @@ export default function Dashboard({ produtos }) {
             </TableHead>
 
             <TableBody>
-              {produtosFiltrados.map((p) => {
-                let status = "";
-                let color = "default";
+              {produtosFiltrados.map((p, index) => {
+                const status = p.atual < p.min ? "Abaixo do mínimo" :
+                               p.atual > p.max ? "Acima do máximo" : "OK";
+                const color = status === "OK" ? "success" : status === "Abaixo do mínimo" ? "error" : "warning";
 
-                if (p.atual < p.min) {
-                  status = "Abaixo do mínimo";
-                  color = "error";
-                } else if (p.atual > p.max) {
-                  status = "Acima do máximo";
-                  color = "warning";
-                } else {
-                  status = "OK";
-                  color = "success";
-                }
                 return (
-                  <TableRow key={p.produto}>
+                  <TableRow key={p.id || index}>
                     <TableCell>{p.produto}</TableCell>
                     <TableCell align="center">{p.descricao}</TableCell>
-                    <TableCell align="center">{p.categoria}</TableCell>
+                    <TableCell align="center">{p.categoria || "Sem categoria"}</TableCell>
                     <TableCell align="center">{p.preco}</TableCell>
                     <TableCell align="center">{p.atual}</TableCell>
                     <TableCell align="center">{p.min}</TableCell>
