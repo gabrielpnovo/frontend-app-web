@@ -1,15 +1,11 @@
 import React from "react";
-import { useProdutos } from "../../context/ProdutoContext";
-import { useCategorias } from "../../context/CategoriaContext";
 import ProductForm from "../components/Form/ProductForm";
 
 export default function Products() {
-  const { produtos, adicionarProduto } = useProdutos();
-  const { categorias } = useCategorias();
 
   return (
     <div>
-      <ProductForm onAddProduto={adicionarProduto} categorias={categorias}/> 
+      <ProductForm /> 
     </div>
   );
 }
