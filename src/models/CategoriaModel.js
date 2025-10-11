@@ -4,7 +4,7 @@ export function listarCategoriasModel() {
   fetch('http://localhost:8080/categorias', {
     method: "GET",
     headers: {
-      "Authorization": `Bearer ${token}`, // 🔐 envia o JWT
+      "Authorization": `Bearer ${token}`, 
       "Content-Type": "application/json"
     }
   })

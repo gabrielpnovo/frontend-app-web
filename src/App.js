@@ -16,7 +16,6 @@ function AppRoutes() {
 
   const isLoading = loadingProdutos || loadingCategorias;
 
-  // 🟡 Enquanto qualquer um dos contextos ainda estiver carregando
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh">
@@ -25,7 +24,6 @@ function AppRoutes() {
     );
   }
 
-  // ✅ Só renderiza as rotas depois que tudo estiver pronto
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
