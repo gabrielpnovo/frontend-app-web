@@ -16,3 +16,52 @@ A aplicação permite o **gerenciamento de produtos**, a **criação de ordens d
    - [ Ordem de Produção](#-3-ordem-de-produção)  
 4. [ Como Executar o Projeto](#️-como-executar-o-projeto)  
 5. [ Boas Práticas Adotadas](#-boas-práticas-adotadas)  
+
+O projeto foi desenvolvido utilizando o ecossistema **React + Node**, aliado a bibliotecas modernas para otimizar produtividade e experiência visual:
+
+- **React** — construção da interface e gerenciamento de componentes.  
+- **Node.js** — ambiente de execução para integração e scripts.  
+- **Material UI (MUI)** — biblioteca de componentes para garantir consistência visual e produtividade no design.  
+- **Recharts** — para visualização de dados e criação de gráficos interativos no dashboard.
+
+---
+
+## Estrutura do Projeto
+
+A estrutura foi organizada seguindo boas práticas de separação de responsabilidades entre **camadas de contexto, controle, modelo e visualização (MVC adaptado ao frontend)**:
+
+frontend-tarefa1-projeto-desenvolvimento-webapp
+└── src
+├── context
+│ ├── CategoriaContext.js # Contexto global para categorias
+│ └── ProdutoContext.js # Contexto global para produtos
+│
+├── controllers
+│ ├── CategoriaController.js # Lógica de controle das categorias
+│ ├── OrdemProducaoController.js # Lógica de controle das ordens de produção
+│ └── ProdutoController.js # Lógica de controle dos produtos
+│
+├── models
+│ ├── CategoriaModel.js # Estrutura de dados da categoria
+│ ├── OrdemProducaoModel.js # Estrutura de dados da ordem de produção
+│ └── ProdutoModel.js # Estrutura de dados do produto
+│
+└── view
+├── components
+│ ├── Charts
+│ │ └── GraficoEstoque.js # Gráfico de estoque (Recharts)
+│ └── Form
+│ ├── LoginForm.js # Formulário de login
+│ ├── LoginSuccess.js # Tela pós-login
+│ ├── OrdensDeProducaoForm.js # Criação de ordens de produção
+│ └── ProductForm.js # Criação de novos produtos
+│
+├── Layout
+│ ├── Layout.js # Layout base da aplicação
+│ └── Sidebar.js # Barra lateral de navegação
+│
+└── pages
+├── Dashboard.js # Página inicial com resumo e gráficos
+├── Login.js # Página de autenticação
+├── OrdensDeProducao.js # Página de gestão de ordens de produção
+└── Products.js # Página de listagem e cadastro de produtos
