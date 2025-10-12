@@ -62,8 +62,8 @@ frontend-tarefa1-projeto-desenvolvimento-webapp
 │ └── Sidebar.js # Barra lateral de navegação
 │
 └── pages
-├── Dashboard.js # Página inicial com resumo e gráficos
+├── Dashboard.js # Página inicial com tabela de Produtos e gráfico com os produtos existentes
 ├── Login.js # Página de autenticação
-├── OrdensDeProducao.js # Página de gestão de ordens de produção
-└── Products.js # Página de listagem e cadastro de produtos
+├── OrdensDeProducao.js # Página de criação de ordens de produção
+└── Products.js # Página de cadastro de produtos
 ```
