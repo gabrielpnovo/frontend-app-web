@@ -30,6 +30,7 @@ O projeto foi desenvolvido utilizando o ecossistema **React + Node**, aliado a b
 
 A estrutura foi organizada seguindo boas práticas de separação de responsabilidades entre **camadas de contexto, controle, modelo e visualização (MVC adaptado ao frontend)**:
 
+```
 frontend-tarefa1-projeto-desenvolvimento-webapp
 └── src
 ├── context
@@ -65,3 +66,4 @@ frontend-tarefa1-projeto-desenvolvimento-webapp
 ├── Login.js # Página de autenticação
 ├── OrdensDeProducao.js # Página de gestão de ordens de produção
 └── Products.js # Página de listagem e cadastro de produtos
+```
