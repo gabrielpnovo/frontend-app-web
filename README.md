@@ -67,3 +67,44 @@ frontend-tarefa1-projeto-desenvolvimento-webapp
 ├── OrdensDeProducao.js # Página de criação de ordens de produção
 └── Products.js # Página de cadastro de produtos
 ```
+
+
+---
+
+## Funcionalidades Principais
+
+### 1. Dashboard
+- Exibe os **produtos cadastrados** e seus respectivos níveis de estoque.  
+- Utiliza **Recharts** para visualização gráfica da situação atual do estoque.  
+
+### 2. Produtos
+- Permite o **cadastro de novos produtos**, incluindo nome, descrição, categoria, preço e níveis de estoque (mínimo, atual e máximo).  
+- Interface construída com **Material UI**, garantindo responsividade e boa usabilidade.  
+
+### 3. Ordem de Produção
+- Possibilita a **criação de ordens de produção** que impactam diretamente o **estoque atual** dos produtos.  
+- Controla o fluxo de entrada e saída de produtos de forma simples e intuitiva.  
+
+---
+
+## Como Executar o Projeto
+
+### Pré-requisitos
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)  
+- Gerenciador de pacotes **npm**
+
+### Passos para execução
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/seu-usuario/frontend-app-web.git
+
+# 2. Acessar o diretório do projeto
+cd frontend-app-web
+
+# 3. Instalar as dependências
+npm install
+
+# 4. Rodar o projeto em modo desenvolvimento
+npm start
+
