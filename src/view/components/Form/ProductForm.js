@@ -95,9 +95,6 @@ export default function ProductForm() {
                 required
                 sx={{ minWidth: 200 }}
               >
-                <MenuItem value="">
-                  <em>Selecione uma categoria</em>
-                </MenuItem>
                 {categorias.map((categoria) => (
                   <MenuItem key={categoria.id} value={categoria.id}>
                     {categoria.nome}
