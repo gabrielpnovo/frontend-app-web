@@ -95,6 +95,7 @@ frontend-tarefa1-projeto-desenvolvimento-webapp
 
 ### Passos para execução
 
+ ``` bash
 # 1. Clonar o repositório
 git clone https://github.com/gabrielpnovo/frontend-tarefa1-projeto-desenvolvimento-webapp.git
 
@@ -106,6 +107,7 @@ npm install
 
 # 4. Rodar o projeto em modo desenvolvimento
 npm run start
+```
 
 A aplicação será iniciada em:
 http://localhost:3000
