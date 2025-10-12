@@ -6,7 +6,7 @@ A aplicação permite o **gerenciamento de produtos**, a **criação de ordens d
 
 ---
 
-Índice
+## Índice
 
 1. [ Tecnologias Utilizadas](#-tecnologias-utilizadas)  
 2. [ Estrutura do Projeto](#-estrutura-do-projeto)  
