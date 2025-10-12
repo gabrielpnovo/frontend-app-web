@@ -32,36 +32,31 @@ A estrutura foi organizada seguindo boas práticas de separação de responsabil
 
 frontend-tarefa1-projeto-desenvolvimento-webapp
 └── src
-├── context
-│ ├── CategoriaContext.js # Contexto global para categorias
-│ └── ProdutoContext.js # Contexto global para produtos
-│
-├── controllers
-│ ├── CategoriaController.js # Lógica de controle das categorias
-│ ├── OrdemProducaoController.js # Lógica de controle das ordens de produção
-│ └── ProdutoController.js # Lógica de controle dos produtos
-│
-├── models
-│ ├── CategoriaModel.js # Estrutura de dados da categoria
-│ ├── OrdemProducaoModel.js # Estrutura de dados da ordem de produção
-│ └── ProdutoModel.js # Estrutura de dados do produto
-│
-└── view
-├── components
-│ ├── Charts
-│ │ └── GraficoEstoque.js # Gráfico de estoque (Recharts)
-│ └── Form
-│ ├── LoginForm.js # Formulário de login
-│ ├── LoginSuccess.js # Tela pós-login
-│ ├── OrdensDeProducaoForm.js # Criação de ordens de produção
-│ └── ProductForm.js # Criação de novos produtos
-│
-├── Layout
-│ ├── Layout.js # Layout base da aplicação
-│ └── Sidebar.js # Barra lateral de navegação
-│
-└── pages
-├── Dashboard.js # Página inicial com resumo e gráficos
-├── Login.js # Página de autenticação
-├── OrdensDeProducao.js # Página de gestão de ordens de produção
-└── Products.js # Página de listagem e cadastro de produtos
+    ├── context
+    │   ├── CategoriaContext.js
+    │   └── ProdutoContext.js
+    ├── controllers
+    │   ├── CategoriaController.js
+    │   ├── OrdemProducaoController.js
+    │   └── ProdutoController.js
+    ├── models
+    │   ├── CategoriaModel.js
+    │   ├── OrdemProducaoModel.js
+    │   └── ProdutoModel.js
+    └── view
+        ├── components
+        │   ├── Charts
+        │   │   └── GraficoEstoque.js
+        │   └── Form
+        │       ├── LoginForm.js
+        │       ├── LoginSuccess.js
+        │       ├── OrdensDeProducaoForm.js
+        │       └── ProductForm.js
+        ├── Layout
+        │   ├── Layout.js
+        │   └── Sidebar.js
+        └── pages
+            ├── Dashboard.js
+            ├── Login.js
+            ├── OrdensDeProducao.js
+            └── Products.js
