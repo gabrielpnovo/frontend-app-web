@@ -111,7 +111,9 @@ npm run start
 A aplicação será iniciada em:
 http://localhost:3000
 
-### Boas Práticas Adotadas
+```bash
+
+## Boas Práticas Adotadas
 
 # Separação clara de responsabilidades (Context / Controller / Model / View).
 
