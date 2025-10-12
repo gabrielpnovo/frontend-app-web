@@ -113,13 +113,8 @@ A aplicação será iniciada em:
 http://localhost:3000
 
 ## Boas Práticas adotadas
-
-# Separação clara de responsabilidades (Context / Controller / Model / View).
-
-# Componentização e reutilização de elementos visuais.
-
-# Uso de Context API para gerenciamento de estado global.
-
-# Estilo consistente e responsivo com Material UI.
-
-# Código limpo e organizado, visando legibilidade e manutenção futura.
+- Separação clara de responsabilidades (Context / Controller / Model / View).
+- Componentização e reutilização de elementos visuais.
+- Uso de Context API para gerenciamento de estado global.
+- Estilo consistente e responsivo com Material UI.
+- Código limpo e organizado, visando legibilidade e manutenção futura.
