@@ -97,14 +97,28 @@ frontend-tarefa1-projeto-desenvolvimento-webapp
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/seu-usuario/frontend-app-web.git
+git clone https://github.com/gabrielpnovo/frontend-tarefa1-projeto-desenvolvimento-webapp.git
 
 # 2. Acessar o diretório do projeto
-cd frontend-app-web
+cd frontend-tarefa1-projeto-desenvolvimento-webapp
 
 # 3. Instalar as dependências
 npm install
 
 # 4. Rodar o projeto em modo desenvolvimento
-npm start
+npm run start
 
+A aplicação será iniciada em:
+http://localhost:3000
+
+### Boas Práticas Adotadas
+
+# Separação clara de responsabilidades (Context / Controller / Model / View).
+
+# Componentização e reutilização de elementos visuais.
+
+# Uso de Context API para gerenciamento de estado global.
+
+# Estilo consistente e responsivo com Material UI.
+
+# Código limpo e organizado, visando legibilidade e manutenção futura.
