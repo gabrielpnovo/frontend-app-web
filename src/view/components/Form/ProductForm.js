@@ -7,7 +7,6 @@ import {
   Grid,
   TextField,
   Button,
-  Select,
   MenuItem,
 } from "@mui/material";
 import { useProdutos } from "../../../context/ProdutoContext";
@@ -21,7 +20,7 @@ export default function ProductForm() {
     nome: "",
     descricao: "",
     preco: "",
-    categoria: categorias[0].nome,
+    categoria: "",
     min: "",
     max: "",
     atual: "",
@@ -74,7 +73,7 @@ export default function ProductForm() {
 
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
           <Grid container spacing={2} sx={{ mb: 2 }}>
-            <Grid item xs={12} md={4}>
+            <Grid item xs={16} md={4}>
               <TextField
                 label="Nome"
                 name="nome"
@@ -82,33 +81,39 @@ export default function ProductForm() {
                 onChange={handleChange}
                 fullWidth
                 required
+                sx={{ minWidth: 200 }}
               />
             </Grid>
-            <Grid item xs={12} md={4}>
-              <Select
-                labelId="categoria-label"
+            <Grid item xs={16} md={4}>
+              <TextField
+                select
+                label="Categoria"
                 name="categoria"
                 value={formData.categoria}
                 onChange={handleChange}
-                label="Categoria"
+                fullWidth
+                required
+                sx={{ minWidth: 200 }}
               >
+                <MenuItem value="">
+                  <em>Selecione uma categoria</em>
+                </MenuItem>
                 {categorias.map((categoria) => (
-                  <MenuItem
-                    key={categoria.id} 
-                    value={categoria.id}>
-                      {categoria.nome}
+                  <MenuItem key={categoria.id} value={categoria.id}>
+                    {categoria.nome}
                   </MenuItem>
                 ))}
-              </Select>
+              </TextField>
             </Grid>
 
-            <Grid item xs={20}>
+            <Grid item xs={16} md={4}>
               <TextField
                 label="Descrição"
                 name="descricao"
                 value={formData.descricao}
                 onChange={handleChange}
                 fullWidth
+                sx={{ minWidth: 200 }}
               />
             </Grid>
           </Grid>
