@@ -11,12 +11,11 @@ import {
 } from "@mui/material";
 import { useProdutos } from "../../../context/ProdutoContext";
 import { gerarOrdemProducaoController } from "../../../controllers/OrdemProducaoController";
-import { listarProdutosService } from "../../../controllers/ProdutoController";
 
 
 export default function OrdensDeProducaoForm() {
 
-    const { produtos, setProdutos } = useProdutos();
+    const { produtos, recarregarProdutos } = useProdutos();
 
   const [produtoSelecionado, setProdutoSelecionado] = useState("");
   const [quantidade, setQuantidade] = useState("");
@@ -26,7 +25,7 @@ export default function OrdensDeProducaoForm() {
 
   const produto = produtos.find((p) => p.produto === produtoSelecionado);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const novaOrdem = {
@@ -38,10 +37,8 @@ export default function OrdensDeProducaoForm() {
       observacao
     };
     
-    gerarOrdemProducaoController(novaOrdem);
-
-    const produtosAtualizados = listarProdutosService();
-    setProdutos(produtosAtualizados);
+    await gerarOrdemProducaoController(novaOrdem);
+    await recarregarProdutos();
 
 
     console.log("Ordem criada:", novaOrdem);

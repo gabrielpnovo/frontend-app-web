@@ -21,8 +21,13 @@ export function ProdutoProvider({ children }) {
     adicionarProdutoController(produtos, novoProduto, setProdutos);
   };
 
+  const recarregarProdutos = async () => {
+  const lista = await listarProdutosService();
+  setProdutos(lista);
+};
+
   return (
-    <ProdutoContext.Provider value={{ produtos, setProdutos, adicionarProduto }}>
+    <ProdutoContext.Provider value={{ produtos, setProdutos, adicionarProduto, recarregarProdutos  }}>
       {children}
     </ProdutoContext.Provider>
   );
