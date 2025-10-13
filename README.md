@@ -1,70 +1,120 @@
-# Getting Started with Create React App
+# Projeto Frontend - Aplicação Web de Gestão de Produção
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este projeto foi desenvolvido como parte da **Pós-Graduação em Engenharia de Software**, com o objetivo de aplicar boas práticas de **engenharia de software para web** em um sistema moderno de gestão de produtos e ordens de produção.
 
-## Available Scripts
+A aplicação permite o **gerenciamento de produtos**, a **criação de ordens de produção** e a **visualização de indicadores de estoque** por meio de um **painel interativo (Dashboard)**.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Índice
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. [ Tecnologias Utilizadas](#-tecnologias-utilizadas)  
+2. [ Estrutura do Projeto](#-estrutura-do-projeto)  
+3. [ Funcionalidades Principais](#️-funcionalidades-principais)  
+   - [ Dashboard](#-1-dashboard)  
+   - [ Produtos](#-2-produtos)  
+   - [ Ordem de Produção](#-3-ordem-de-produção)  
+4. [ Como Executar o Projeto](#️-como-executar-o-projeto)  
+5. [ Boas Práticas Adotadas](#-boas-práticas-adotadas)  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+O projeto foi desenvolvido utilizando o ecossistema **React + Node**, aliado a bibliotecas modernas para otimizar produtividade e experiência visual:
 
-### `npm test`
+- **React** — construção da interface e gerenciamento de componentes.  
+- **Node.js** — ambiente de execução para integração e scripts.  
+- **Material UI (MUI)** — biblioteca de componentes para garantir consistência visual e produtividade no design.  
+- **Recharts** — para visualização de dados e criação de gráficos interativos no dashboard.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Estrutura do Projeto
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A estrutura foi organizada seguindo boas práticas de separação de responsabilidades entre **camadas de contexto, controle, modelo e visualização (MVC adaptado ao frontend)**:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+frontend-tarefa1-projeto-desenvolvimento-webapp
+└── src
+├── context
+│ ├── CategoriaContext.js # Contexto global para categorias
+│ └── ProdutoContext.js # Contexto global para produtos
+│
+├── controllers
+│ ├── CategoriaController.js # Lógica de controle das categorias
+│ ├── OrdemProducaoController.js # Lógica de controle das ordens de produção
+│ └── ProdutoController.js # Lógica de controle dos produtos
+│
+├── models
+│ ├── CategoriaModel.js # Estrutura de dados da categoria
+│ ├── OrdemProducaoModel.js # Estrutura de dados da ordem de produção
+│ └── ProdutoModel.js # Estrutura de dados do produto
+│
+└── view
+├── components
+│ ├── Charts
+│ │ └── GraficoEstoque.js # Gráfico de estoque (Recharts)
+│ └── Form
+│ ├── LoginForm.js # Formulário de login
+│ ├── LoginSuccess.js # Tela pós-login
+│ ├── OrdensDeProducaoForm.js # Criação de ordens de produção
+│ └── ProductForm.js # Criação de novos produtos
+│
+├── Layout
+│ ├── Layout.js # Layout base da aplicação
+│ └── Sidebar.js # Barra lateral de navegação
+│
+└── pages
+├── Dashboard.js # Página inicial com tabela de Produtos e gráfico com os produtos existentes
+├── Login.js # Página de autenticação
+├── OrdensDeProducao.js # Página de criação de ordens de produção
+└── Products.js # Página de cadastro de produtos
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Funcionalidades Principais
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1. Dashboard
+- Exibe os **produtos cadastrados** e seus respectivos níveis de estoque.  
+- Utiliza **Recharts** para visualização gráfica da situação atual do estoque.  
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 2. Produtos
+- Permite o **cadastro de novos produtos**, incluindo nome, descrição, categoria, preço e níveis de estoque (mínimo, atual e máximo).  
+- Interface construída com **Material UI**, garantindo responsividade e boa usabilidade.  
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 3. Ordem de Produção
+- Possibilita a **criação de ordens de produção** que impactam diretamente o **estoque atual** dos produtos.  
+- Controla o fluxo de entrada e saída de produtos de forma simples e intuitiva.  
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Como Executar o Projeto
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Pré-requisitos
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)  
+- Gerenciador de pacotes **npm**
 
-### Code Splitting
+### Passos para execução
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+ ``` bash
+# 1. Clonar o repositório
+git clone https://github.com/gabrielpnovo/frontend-tarefa1-projeto-desenvolvimento-webapp.git
 
-### Analyzing the Bundle Size
+# 2. Acessar o diretório do projeto
+cd frontend-tarefa1-projeto-desenvolvimento-webapp
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# 3. Instalar as dependências
+npm install
 
-### Making a Progressive Web App
+# 4. Rodar o projeto em modo desenvolvimento
+npm run start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+A aplicação será iniciada em:
+http://localhost:3000
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Boas Práticas adotadas
+- Separação clara de responsabilidades (Context / Controller / Model / View).
+- Componentização e reutilização de elementos visuais.
+- Uso de Context API para gerenciamento de estado global.
+- Estilo consistente e responsivo com Material UI.
+- Código limpo e organizado, visando legibilidade e manutenção futura.
